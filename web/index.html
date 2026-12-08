@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor de sessões</title>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="largura topo">
+      <a class="marca" href="/">
+        <span class="assinatura">&lt;/&gt;isacarlos</span>
+        <span>Monitor de sessões</span>
+      </a>
+      <nav aria-label="Arquivos">
+        $download_banco
+        $download_codigo
+      </nav>
+    </div>
+  </header>
+
+  <main class="largura">
+    <section class="abertura" aria-labelledby="titulo">
+      <div>
+        <h1 id="titulo">Visão geral</h1>
+        <p>Acompanhe sessões, revise alertas e consulte o histórico de acesso.</p>
+      </div>
+      <span class="origem">$origem</span>
+    </section>
+
+    <dl class="metricas" aria-label="Resumo de sessões">
+      <div class="metrica"><dt>Máquinas</dt><dd>$total_maquinas</dd></div>
+      <div class="metrica"><dt>Usuários com sessão aberta</dt><dd>$total_usuarios</dd></div>
+      <div class="metrica metrica-abertas"><dt>Sessões abertas</dt><dd>$total_abertas</dd></div>
+      <div class="metrica"><dt>Sessões encerradas</dt><dd>$total_encerradas</dd></div>
+    </dl>
+
+    <section class="cartao seguranca" aria-labelledby="titulo-alertas">
+      <header class="secao seg-topo">
+        <div>
+          <h2 id="titulo-alertas">Alertas de segurança</h2>
+          <p>Atividade para revisão. $referencia</p>
+        </div>
+        <span class="total-alertas">$total_alertas</span>
+      </header>
+      <ul class="lista-alertas">
+        $alertas
+      </ul>
+    </section>
+
+    <section class="cartao lacunas" id="lacunas" aria-labelledby="titulo-lacunas">
+      <header class="secao">
+        <h2 id="titulo-lacunas">Lacunas de logs entre sistemas</h2>
+        <p>Comparação de eventos entre o sistema de origem e o monitor. Horários em UTC−03:00.</p>
+      </header>
+      $lacunas
+    </section>
+
+    <div class="paineis">
+      <section class="cartao por-maquina" aria-labelledby="titulo-maquinas">
+        <header class="secao">
+          <h2 id="titulo-maquinas">Usuários por máquina</h2>
+          <p>Quem tem sessão aberta em cada máquina.</p>
+        </header>
+        <ul class="lista-maquinas">
+          $maquinas
+        </ul>
+      </section>
+
+      <section class="cartao historico" id="historico" aria-labelledby="titulo-historico">
+        <header class="secao">
+          <h2 id="titulo-historico">Histórico de eventos</h2>
+          <p>Horários em UTC−03:00.</p>
+        </header>
+
+        <form class="filtros" method="get" action="/#historico">
+          <div class="campo-filtro">
+            <label for="filtro-usuario">Usuário</label>
+            <input id="filtro-usuario" name="usuario" placeholder="Buscar usuário" value="$filtro_usuario">
+          </div>
+          <div class="campo-filtro">
+            <label for="filtro-maquina">Máquina</label>
+            <select id="filtro-maquina" name="maquina">$opcoes_maquinas</select>
+          </div>
+          <div class="campo-filtro">
+            <label for="filtro-acao">Evento</label>
+            <select id="filtro-acao" name="acao">$opcoes_acoes</select>
+          </div>
+          <button type="submit">Filtrar</button>
+        </form>
+
+        <div class="tabela-rolagem" tabindex="0" role="region" aria-label="Histórico de acesso">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Horário</th>
+                <th scope="col">Usuário</th>
+                <th scope="col">Máquina / referência</th>
+                <th scope="col">Evento</th>
+              </tr>
+            </thead>
+            <tbody>$linhas</tbody>
+          </table>
+        </div>
+
+        <footer class="rodape-tabela">
+          <span>$intervalo</span>
+          <nav aria-label="Páginas de eventos">$anterior $proxima</nav>
+        </footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
